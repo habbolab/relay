@@ -1,0 +1,15 @@
+{
+  "listen": "127.0.0.1:8080",
+  "origins": ["https://habbolab.github.io", "null"],
+  "targets": {
+    "us": { "url": "wss://game-us.habbo.com:30001", "headers": { "Origin": "https://www.habbo.com" } },
+    "nl": { "url": "wss://game-nl.habbo.com:30001", "headers": { "Origin": "https://www.habbo.nl" } },
+    "de": { "url": "wss://game-de.habbo.com:30001", "headers": { "Origin": "https://www.habbo.de" } },
+    "fr": { "url": "wss://game-fr.habbo.com:30001", "headers": { "Origin": "https://www.habbo.fr" } },
+    "it": { "url": "wss://game-it.habbo.com:30001", "headers": { "Origin": "https://www.habbo.it" } },
+    "es": { "url": "wss://game-es.habbo.com:30001", "headers": { "Origin": "https://www.habbo.es" } },
+    "fi": { "url": "wss://game-fi.habbo.com:30001", "headers": { "Origin": "https://www.habbo.fi" } },
+    "br": { "url": "wss://game-br.habbo.com:30001", "headers": { "Origin": "https://www.habbo.com.br" } },
+    "tr": { "url": "wss://game-tr.habbo.com:30001", "headers": { "Origin": "https://www.habbo.com.tr" } }
+  }
+}
