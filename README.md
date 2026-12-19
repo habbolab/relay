@@ -39,3 +39,15 @@ cloudflared tunnel --url http://127.0.0.1:8080
 It prints an address like `https://words.trycloudflare.com`. In openclient, set the hotel host under Settings to
 `words.trycloudflare.com/{hotel}`. That address changes every time; a named tunnel keeps one for good. Caddy, nginx
 or any other server that passes WebSocket upgrades on works as well.
+
+## On Cloudflare
+
+worker.js is the same relay as a [Cloudflare Worker](https://developers.cloudflare.com/workers/), reading the same
+relay.json, so it runs without a computer of your own. With [Node](https://nodejs.org) installed:
+
+```sh
+npx wrangler deploy worker.js --name relay --compatibility-date 2026-12-01
+```
+
+It asks you to log in to Cloudflare the first time and prints an address like `https://relay.you.workers.dev`. In
+openclient, set the hotel host to `relay.you.workers.dev/{hotel}`. The listen field does not apply there.
