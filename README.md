@@ -1,6 +1,7 @@
 # relay
 
-Forwards WebSocket and HTTP connections to the targets in relay.json and sets the headers you give it on the way.
+Forwards WebSocket connections to the targets in relay.json and sets the headers you give it on the way. Plain HTTP
+requests are forwarded too, so a page on an allowed origin can fetch from a target with CORS.
 
 ## Run it locally
 
@@ -28,10 +29,32 @@ It asks you to log in to Cloudflare the first time and prints an address like `h
 
 | Field | What it does |
 |---|---|
-| origins | only pages from these origins can connect; `null` is a page opened from disk; leave it out to let any page connect |
+| origins | only pages from these origins can connect; leave it out to let any page connect; `null` admits pages opened from disk, but also sandboxed iframes and `data:` pages from any site |
 | targets | a name for each target, with its url (`wss://`, `ws://`, `https://` or `http://`) and the headers to set |
 
 Add a target for any other server the same way.
+
+## HTTP
+
+Both runtimes handle plain HTTP the same way. The relay drops `Host`, `Cookie` and hop-by-hop headers, sets the
+target headers, and does not follow redirects: a redirect inside the target comes back as a relay path such as
+`/name/rest`, any other redirect as the full target address. Responses get CORS headers for the page's origin, lose
+upstream CORS headers and `Set-Cookie`, and preflight requests are answered by the relay. An upstream that fails gives
+502, one that takes over 10 seconds to answer gives 504. On Deno, gzip and brotli responses arrive decompressed.
+
+## WebSocket
+
+The upgrade request loses `Host`, `Cookie` and hop-by-hop headers other than `Connection` and `Upgrade`, and gets the
+target headers. An upstream that fails gives 502, one that takes over 10 seconds to accept gives 504.
+
+On Deno the relay bridges the two sockets itself, takes the subprotocol from upstream and passes on close codes 1000
+and 3000 to 4999. A side that falls 8 MB behind is closed. On Cloudflare the upgrade goes straight to the target.
+
+## Tests
+
+```sh
+deno test --allow-net
+```
 
 ## HTTPS
 
