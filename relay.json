@@ -1,5 +1,4 @@
 {
-  "listen": "127.0.0.1:8080",
   "origins": ["https://habbolab.github.io", "null"],
   "targets": {
     "us": { "url": "wss://game-us.habbo.com:30001", "headers": { "Origin": "https://www.habbo.com" } },
